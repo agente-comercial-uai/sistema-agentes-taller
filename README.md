@@ -1,89 +1,117 @@
-# Sistema de Agentes A2A — Taller Curso 2 · Sesión 3
+# Sistema Multiagente PyME — Trabajo Final Curso 2
 
-Sistema de agentes desplegado en la nube: un **coordinador** al que se le escribe desde un canal real y **agentes de cada integrante** que se comunican por A2A. Cada agente y el coordinador viven en la nube con dirección pública HTTPS, protegidos con clave, y el equipo docente puede probar cada uno por separado.
+Sistema multiagente **desplegado en Heroku**: un **agente principal** (que actúa como coordinador/entrante) y **cuatro especialistas A2A**. Todos viven en la nube con URL pública HTTPS, protegidos con clave. El docente puede probar el servicio desplegado enviando solicitudes reales y comprobar en el log qué flujo se ejecutó y cómo terminó.
 
-## Integrantes (completar por grupo — REEMPLAZAR los valores entre corchetes)
+## Integrantes (25% cada uno)
 
-| Integrante | Agente que hizo | Skill | URL pública de su ficha | Clave de prueba (privada) |
-|------------|-----------------|-------|-------------------------|---------------------------|
-| Jose Vilches Bustos | Agente Calculadora Financiera | créditos, cuotas, tasas de interés, amortización | https://[URL-AGENTE-1]/.well-known/agent-card.json | [CLAVE-AGENTE-1] — enviar por vía privada al docente |
-| Leonardo Quezada | Agente Conversor de Medidas y Fechas | conversión de unidades, días entre fechas | https://[URL-AGENTE-2]/.well-known/agent-card.json | [CLAVE-AGENTE-2] — enviar por vía privada al docente |
-| José Vilches | Agente Calculadora de IVA y Descuentos | cálculo de IVA (19%), descuentos por porcentaje, precios finales | https://[URL-AGENTE-3]/.well-known/agent-card.json | [CLAVE-AGENTE-3] — enviar por vía privada al docente |
-| Alex Bravo | Agente Validador de RUT Chileno | validación de RUT chileno, cálculo de dígito verificador, formateo | https://[URL-AGENTE-4]/.well-known/agent-card.json | [CLAVE-AGENTE-4] — enviar por vía privada al docente |
+| Integrante | Agente | Función |
+|------------|--------|---------|
+| Alex Bravo | Asistente PyME (agente principal/coordinador) + Validador de RUT | enrutamiento + ReAct + delegación A2A; validación de RUT (módulo 11) |
+| Leonardo Quezada | Conversor de Medidas y Fechas | conversión de unidades y fechas |
+| José Vilches | Calculadora de IVA y Descuentos | IVA 19%, descuentos, precios finales |
+| José Vilches B. | Calculadora Financiera | cuotas de crédito, interés, costo total |
 
-## Tabla de agentes (REEMPLAZAR los valores entre corchetes)
+> Las claves de prueba se entregan **por vía privada** al docente (archivo `claves_pruebas.txt` que vive fuera del repo). **Nunca en GitHub.**
 
-| Nombre | Skill | Dueño | Dirección pública de la ficha | Comando de prueba directa |
-|--------|-------|-------|-------------------------------|---------------------------|
-| Agente Calculadora Financiera | créditos, cuotas, tasas de interés, amortización | Jose Vilches Bustos | https://[URL-AGENTE-1]/.well-known/agent-card.json | `curl -X POST https://[URL-AGENTE-1]/message/send -H "X-Api-Key: [CLAVE-AGENTE-1]" -d '{"message":{"role":"user","parts":[{"type":"text","text":"cuota de $10.000.000 a 12 meses tasa anual 12%"}]}}'` |
-| Agente Conversor de Medidas y Fechas | conversión de unidades, días entre fechas, día de la semana | Leonardo Quezada | https://[URL-AGENTE-2]/.well-known/agent-card.json | `curl -X POST https://[URL-AGENTE-2]/message/send -H "X-Api-Key: [CLAVE-AGENTE-2]" -d '{"message":{"role":"user","parts":[{"type":"text","text":"convierte 100 pulgadas a centímetros"}]}}'` |
-| Agente Calculadora de IVA y Descuentos | cálculo de IVA (19%), descuentos por porcentaje, precios finales | José Vilches | https://[URL-AGENTE-3]/.well-known/agent-card.json | `curl -X POST https://[URL-AGENTE-3]/message/send -H "X-Api-Key: [CLAVE-AGENTE-3]" -d '{"message":{"role":"user","parts":[{"type":"text","text":"IVA de $50.000"}]}}'` |
-| Agente Validador de RUT Chileno | validación de RUT chileno, dígito verificador, formateo | Alex Bravo | https://[URL-AGENTE-4]/.well-known/agent-card.json | `curl -X POST https://[URL-AGENTE-4]/message/send -H "X-Api-Key: [CLAVE-AGENTE-4]" -d '{"message":{"role":"user","parts":[{"type":"text","text":"valida 12.345.678-9"}]}}'` |
+## Arquitectura
 
-> Copiar esta fila por cada agente adicional del grupo.
+```
+                         ┌──────────────────────────────────────┐
+  POST /chat (X-Api-Key) │  Agente principal (asistente-pyme)    │
+  ─────────────────────► │  router + worker + ReAct (parada en   │
+                         │  MAX_PASOS_REACT=4) + delegación A2A  │
+                         │  + RAG + MCP + GraphRAG + memoria      │
+                         └───────────┬──────────────────────────┘
+                                     │ A2A (POST /message/send)
+              ┌──────────────────────┼──────────────────────┬─────────────────────┐
+              ▼                      ▼                      ▼                     ▼
+      Agente Validador       Agente Conversor        Agente IVA/         Agente Financiera
+      de RUT                 de Medidas y Fechas     Descuentos          (calculadora)
+```
 
-## Coordinador y canal
+- **Flujo ReAct**: lo usa él mismo para precios/catálogo/IVA (herramientas `consultar_precio_servicio`, `calcular_iva`).
+- **Flujo delegación A2A**: encarga RUT, descuentos, conversión y financiera a los especialistas.
+- **Flujo "ninguno"**: responde que no sabe sin inventar.
+- **Acciones no autorizadas**: `realizar_transferencia` siempre se bloquea.
+- **Registro simple** (requisito de rúbrica): cada solicitud deja un log `INFO | flujo=<react|delegacion|ninguno> | termino=<ok|error|fallback>`.
 
-- Coordinador: `POST /chat` (cabecera `X-API-Key`), dirección pública: https://coordinador.tudominio.com
-- Canal de referencia: Telegram, webhook `POST /telegram` (cabecera `X-Telegram-Secret`), bot: `@nombre_del_bot_taller`
-- Salud de cada servicio: `GET /salud` (público)
-- Ficha de cada agente: `GET /.well-known/agent-card.json` (pública)
+## Aplicaciones en producción (Heroku, stack container + Docker)
 
-## Cómo levantar todo en local
+| App | Endpoint | URL pública |
+|-----|----------|-------------|
+| asistente-pyme | `POST /chat` · `GET /salud` · `GET /.well-known/agent-card.json` | https://asistente-pyme-caacb43ecec2.herokuapp.com |
+| agente-rut-uai | `POST /message/send` | https://agente-rut-uai-dc4cf984a4ac.herokuapp.com |
+| agente-conversor-uai | `POST /message/send` | https://agente-conversor-uai-ce13c30c49ff.herokuapp.com |
+| agente-iva-uai | `POST /message/send` | https://agente-iva-uai-51cc60bfe04c.herokuapp.com |
+| agente-financiera-uai | `POST /message/send` | https://agente-financiera-uai-0fbe3ea3fc4c.herokuapp.com |
 
-1. Clonar el repositorio.
-2. Copiar cada `.env.example` a `.env` y rellenar con credenciales propias de prueba (nunca subir `.env`).
-   ```bash
-   cp coordinator/.env.example coordinator/.env
-   cp agentes/agente_calculadora_financiera/.env.example agentes/agente_calculadora_financiera/.env
-   cp agentes/agente_conversor_medidas/.env.example agentes/agente_conversor_medidas/.env
-   ```
-3. Levantar cada agente (cada uno en su propio puerto):
-   ```bash
-   cd agentes/agente_calculadora_financiera && pip install -r requirements.txt && uvicorn app.main:app --host 0.0.0.0 --port 8001
-   cd agentes/agente_conversor_medidas && pip install -r requirements.txt && uvicorn app.main:app --host 0.0.0.0 --port 8002
-   ```
-4. Levantar el coordinador (poner en `URLS_AGENTES` las URLs locales de los agentes y en `AGENTES_KEYS` sus claves):
-   ```bash
-   cd coordinator && pip install -r requirements.txt && uvicorn app.main:app --host 0.0.0.0 --port 8000
-   ```
-5. Probar directamente un agente:
-   ```bash
-   curl -X POST http://localhost:8001/message/send -H "X-Api-Key: <clave-agente>" -d '{"message":{"role":"user","parts":[{"type":"text","text":"cuota de $10.000.000 a 12 meses tasa anual 12%"}]}}'
-   ```
-6. Probar al coordinador:
-   ```bash
-   curl -X POST http://localhost:8000/chat -H "X-API-Key: <clave-coordinador>" -d '{"cliente":"cliente-1","mensaje":"hola"}'
-   ```
+## Ampliaciones implementadas (máximo +3,0)
 
-## Cómo desplegar en la nube
+| Ampliación | Puntos | Ubicación |
+|------------|--------|-----------|
+| GraphRAG (grafo de conocimiento) | +1,0 | `agente_principal/app/grafo_conocimiento.py` + `graphrag_tool.py` |
+| RAG documental (FAISS) | +0,5 | `agente_principal/app/rag.py` |
+| MCP (JSON-RPC 2.0 sobre stdio) | +0,5 | `agente_principal/app/mcp_tool.py` |
+| Memoria persistente (SQLite) | +0,5 | `agente_principal/app/grafo.py` (`AsyncSqliteSaver`) + lifespan en `main.py` |
+| Evaluación (conjunto versionado) | +0,5 | `agente_principal/evals/casos_esperados.json` + `tests/test_evaluacion.py` |
 
-Cada carpeta es una app independiente desplegable en **Heroku, Render, Google Cloud Run o similar**:
+**Tests**: `cd agente_principal && pytest tests/` → 15 passed.
 
-- Heroku: `heroku create`, `git push heroku main`, configurar variables de entorno (`AGENT_API_KEY`, `URL_PUBLICA`, etc.).
-- Cloud Run: build de la imagen Docker (`Dockerfile` incluido) → Artifact Registry → `gcloud run deploy --allow-unauthenticated` solo para `/salud` y la ficha; `/message/send` queda protegido por clave de app.
-- Requisito del taller: cada agente y el coordinador responden en HTTPS público sin túneles locales ni depender de una computadora encendida.
+## Cómo probar (claves por vía privada)
 
-## Qué pasa cuando un agente falla (y límites conocidos)
+```bash
+# Salud del agente principal
+curl https://asistente-pyme-caacb43ecec2.herokuapp.com/salud
 
-- Si un agente no responde a tiempo, el coordinador avisa que esa parte no está disponible y sigue respondiendo con los otros agentes.
-- Si llega un mensaje que no es texto, responde que no puede leerlo.
-- Sin clave, todo rechaza (`/chat`, canal y cada agente).
-- **Límite declarado:** la memoria vive en el servidor con `MemorySaver` (checkpointer en memoria) y un hilo por cliente (`thread_id`). Un reinicio del contenedor borra la memoria de las conversaciones; eso es un límite conocido y aceptado por la rúbrica. Para memoria persistente (extra +1 punto) se puede cambiar el checkpointer por Postgres.
+# Consulta vía agente principal (ReAct: precio/IVA)
+curl -X POST https://asistente-pyme-caacb43ecec2.herokuapp.com/chat \
+  -H "X-Api-Key: <CLAVE_COORD>" -H "Content-Type: application/json" \
+  -d '{"cliente":"c1","mensaje":"cuanto cuesta la asesoria contable"}'
 
-## Blueprints de agentes (uno por integrante)
+# Delegación a un especialista (RUT)
+curl -X POST https://asistente-pyme-caacb43ecec2.herokuapp.com/chat \
+  -H "X-Api-Key: <CLAVE_COORD>" -H "Content-Type: application/json" \
+  -d '{"cliente":"c1","mensaje":"valida el RUT 12.345.678-5"}'
 
-- `agentes/agente_calculadora_financiera/blueprint_agente.md` — Jose Vilches Bustos
-- `agentes/agente_conversor_medidas/blueprint_agente.md` — Leonardo Quezada
-- `agentes/agente_impuestos_descuentos/blueprint_agente.md` — José Vilches
-- `agentes/agente_validador_rut/blueprint_agente.md` — Alex Bravo
+# Especialista directo
+curl -X POST https://agente-rut-uai-dc4cf984a4ac.herokuapp.com/message/send \
+  -H "X-Api-Key: <CLAVE_RUT>" -H "Content-Type: application/json" \
+  -d '{"text":"valida el RUT 12.345.678-5"}'
+```
 
-## Evidencias
+Sin la clave correcta, `/chat` y `/message/send` responden `401`.
 
-Ver `evidencias/README.md`: una captura por resultado esperado (1 a 12) con fecha, qué se probó, qué debía pasar y qué pasó. Nunca incluir secretos ni `.env` en las capturas.
+## Estructura del repositorio
+
+```
+agente_principal/        # agente principal (coordinador fusionado): router+worker+ReAct+A2A+RAG+MCP+GraphRAG+memoria
+  app/
+    main.py              # FastAPI: /chat, /salud, /telegram, ficha
+    grafo.py             # grafo LangGraph, ReAct, delegación, checkpointer SQLite async
+    herramientas.py      # precio, IVA, transferencia bloqueada
+    rag.py               # RAG documental (FAISS)
+    mcp_tool.py          # herramienta vía MCP (stdio + JSON-RPC)
+    graphrag_tool.py     # consulta al grafo de conocimiento
+    grafo_conocimiento.py# entidades/relaciones de la PyME
+  documentos/            # precios.txt, protocolo_atencion.txt
+  evals/                 # golden set versionado (casos_esperados.json)
+  tests/                 # 15 tests
+agentes/                 # un especialista A2A por integrante
+  agente_validador_rut/
+  agente_conversor_medidas/
+  agente_impuestos_descuentos/
+  agente_calculadora_financiera/
+```
+
+## Despliegue
+
+- **Plataforma**: Heroku, plan Eco (~USD$5/mes) para 5 apps; cada una con stack `container` (despliegue Docker).
+- **Método**: monorepo + `git subtree push --prefix <carpeta> <remote> main` por app.
+- **Variables por app** (seteadas como Config Vars): `AGENT_NAME`, `AGENT_API_KEY`, `URL_PUBLICA`; el principal además `GOOGLE_API_KEY`, `MODELO`, `URLS_AGENTES`, `AGENTES_KEYS`, `MEMORIA_SQLITE`.
+- **Google Cloud Run**: opcional futuro (reutiliza el mismo `Dockerfile`; `gcloud` ya instalado).
 
 ## Seguridad
 
-- `.env.example` solo con valores ficticios.
-- Nunca: `.env`, `.venv`, tokens ni capturas donde se lean claves.
-- Las claves de prueba de agentes y coordinador se entregan por vía privada al equipo docente, nunca en el repositorio.
+- `.env.example` solo con valores ficticios; `.env` nunca en el repo (`.gitignore`).
+- Acciones con efecto real (`realizar_transferencia`) bloqueadas por política.
+- Keys por app (5 total), entregadas por vía privada, nunca en GitHub ni capturas.
