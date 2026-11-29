@@ -1,0 +1,14 @@
+.env
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+.env.local
+*.log
+# Evidencias: solo plantillas y capturas sin secretos
+evidencias/*/*.png
+evidencias/*/*.jpg
+evidencias/*/*.jpeg
+salidas_terminal/*.txt

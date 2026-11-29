@@ -1,0 +1,10 @@
+POLITICA DE PRECIOS Y COBERTURA — Asistente PyME
+
+El catalogo de servicios mensuales es fijo:
+- Asesoria contable mensual: $120.000
+- Declaracion de impuestos: $45.000
+- Emision de boletas y facturas: $15.000
+- Tramites SII: $30.000
+
+Los precios incluyen IVA. El IVA en Chile es 19%. Los precios no incluyen
+recargos por forma de pago y se actualizan el primer dia de cada trimestre.

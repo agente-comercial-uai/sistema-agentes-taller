@@ -1,0 +1,12 @@
+PROTOCOLO DE ATENCION — Asistente PyME
+
+Tiempos de respuesta esperados:
+- Consultas de precios: respuesta inmediata (automatica).
+- Validacion de RUT: inmediata (delega al especialista).
+- Calculo financiero (cuotas, tasas): inmediata (delega al especialista).
+- Reclamos o devoluciones: se deriva a un asesor humano en un maximo de 48 horas.
+
+Limites del asistente:
+- No transfiere dinero ni aprueba creditos. Esas acciones requieren una persona.
+- No modifica datos tributarios ni emite documentos oficiales por su cuenta.
+- No da asesoria legal ni tributaria formal; solo informacion general.

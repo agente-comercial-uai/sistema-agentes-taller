@@ -1,0 +1,19 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        service:
+          - coordinator
+          - agentes/agente_calculadora_financiera
+          - agentes/agente_conversor_medidas
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r ${{ matrix.service }}/requirements.txt
+      - run: pip install pytest httpx
+      - run: pytest ${{ matrix.service }}/tests

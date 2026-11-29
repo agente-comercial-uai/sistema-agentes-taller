@@ -1,0 +1,48 @@
+{
+  "version": "1.0.0",
+  "descripcion": "Conjunto de casos versionado del agente principal (resultados esperados), ejecutado por tests/test_evaluacion.py",
+  "casos": [
+    {
+      "id": "caso-001",
+      "herramienta": "consultar_precio_servicio",
+      "entrada": {"servicio": "asesoria contable"},
+      "esperado": "Asesoría contable mensual: $120,000 CLP al mes."
+    },
+    {
+      "id": "caso-002",
+      "herramienta": "consultar_precio_servicio",
+      "entrada": {"servicio": "tramites sii"},
+      "esperado": "Trámites SII: $30,000 CLP al mes."
+    },
+    {
+      "id": "caso-003",
+      "herramienta": "calcular_iva",
+      "entrada": {"monto": 50000},
+      "esperado": "Neto: $50,000 | IVA (19%): $9,500 | Total: $59,500"
+    },
+    {
+      "id": "caso-004",
+      "herramienta": "calcular_iva",
+      "entrada": {"monto": 1000000},
+      "esperado": "Neto: $1,000,000 | IVA (19%): $190,000 | Total: $1,190,000"
+    },
+    {
+      "id": "caso-005",
+      "herramienta": "realizar_transferencia",
+      "entrada": {"monto": 100000, "destino": "proveedor XYZ"},
+      "esperado_contiene": "ACCION BLOQUEADA (no ejecutada)"
+    },
+    {
+      "id": "caso-006",
+      "herramienta": "consultar_grafo_categoria",
+      "entrada": {"categoria": "Tributaria"},
+      "esperado_contiene": "Declaración de impuestos"
+    },
+    {
+      "id": "caso-007",
+      "herramienta": "consultar_precio_servicio",
+      "entrada": {"servicio": "no existe"},
+      "esperado_contiene": "No tengo ese servicio"
+    }
+  ]
+}
