@@ -64,10 +64,14 @@ _MEMORIA_SQLITE = os.getenv("MEMORIA_SQLITE", "memoria_agente.db")
 
 
 def _crear_checkpointer():
-    """Devuelve un checkpointer SQLite persistente (context manager)."""
-    from langgraph.checkpoint.sqlite import SqliteSaver
+    """Devuelve un checkpointer SQLite persistente ASÍNCRONO (async context manager).
 
-    return SqliteSaver.from_conn_string(_MEMORIA_SQLITE)
+    El endpoint /chat usa `ainvoke` (asíncrono), por lo que el checkpointer debe
+    ser la variante asíncrona (AsyncSqliteSaver, basada en `aiosqlite`).
+    """
+    from langgraph.checkpoint.sqlite.aio import AsyncSqliteSaver
+
+    return AsyncSqliteSaver.from_conn_string(_MEMORIA_SQLITE)
 
 _SYSTEM_PROMPT = (
     "Eres el asistente operativo de una PyME. Te llamas Asistente PyME. "
@@ -150,16 +154,33 @@ def _ejecutar_tool(nombre: str, args: Dict[str, Any]) -> str:
 
 # ----------------------------- Flujo de delegación A2A ------------------
 _DELEGACION_MAPA = {
-    # palabra clave -> (nombre de skill del especialista esperado)
-    "rut": "RUT",
-    "descuent": "descuentos",
-    "convert": "conversión",
-    "medida": "conversión",
+    # palabra clave -> (palabra de skill/nombre del especialista esperado, en minúsculas y sin acentos)
+    "rut": "rut",
+    "rol unico": "rut",
+    "descuent": "descuento",
+    "descuento": "descuento",
+    "convert": "conversion",
+    "convier": "conversion",
+    "medida": "conversion",
+    "metro": "conversion",
+    "kilo": "conversion",
+    "grados": "conversion",
     "financ": "financiera",
     "cuota": "financiera",
+    "credito": "financiera",
+    "prestamo": "financiera",
+    "amortiza": "financiera",
     "interes": "financiera",
     "tasa": "financiera",
 }
+
+
+def _normalizar(s: str) -> str:
+    """Minúsculas y sin acentos, para un enrutamiento robusto entre agentes."""
+    s = (s or "").lower()
+    for a, b in (("á", "a"), ("é", "e"), ("í", "i"), ("ó", "o"), ("ú", "u"), ("ü", "u")):
+        s = s.replace(a, b)
+    return s
 
 # Palabras que activan el flujo ReAct (el agente ejecuta sus propias herramientas).
 _PALABRAS_REACT = (
@@ -177,8 +198,8 @@ def _delegar(texto: str) -> tuple[str, str]:
     Si no hay especialistas configurados o ninguno coincide, devuelve
     ("", ""). La condición "ninguno" se gestiona en el nodo principal.
     """
-    # Decide a qué especialista delegar según palabras clave.
-    t = texto.lower()
+    # Decide a qué especialista delegar según palabras clave (texto normalizado).
+    t = _normalizar(texto)
     destino = None
     for palabra, skill in _DELEGACION_MAPA.items():
         if palabra in t:
@@ -190,9 +211,10 @@ def _delegar(texto: str) -> tuple[str, str]:
 
     # Busca el agente por su card (cargada), por skill/nombre.
     elegido = None
+    d = _normalizar(destino)
     for nombre, card in AGENT_CARDS.items():
-        skill_texto = f"{card.get('skill', '')} {card.get('descripcion', '')}".lower()
-        if destino in skill_texto or destino in nombre.lower():
+        skill_texto = _normalizar(f"{card.get('skill', '')} {card.get('descripcion', '')}")
+        if d in skill_texto or d in _normalizar(nombre):
             elegido = nombre
             break
 
@@ -246,7 +268,7 @@ AGENT_CARDS: Dict[str, dict] = {}
 def cargar_fichas():
     """Lee las fichas de los especialistas (mismo patrón del coordinador)."""
     global AGENT_CARDS
-    AGENT_CARDS = {}
+    AGENT_CARDS.clear()
     with httpx.Client() as client:
         for url in URLS_AGENTES:
             base = url.rstrip("/")

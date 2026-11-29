@@ -35,15 +35,14 @@ CHECKPOINTER = None
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     global CHECKPOINTER
-    # Abre el context manager del saver SQLite y conserva la instancia viva.
-    ctx = _crear_checkpointer()
-    CHECKPOINTER = ctx.__enter__()
-    cargar_fichas()
-    try:
-        yield
-    finally:
-        ctx.__exit__(None, None, None)
-        CHECKPOINTER = None
+    # Abre el context manager asíncrono del saver SQLite y conserva la instancia viva.
+    async with _crear_checkpointer() as saver:
+        CHECKPOINTER = saver
+        cargar_fichas()
+        try:
+            yield
+        finally:
+            CHECKPOINTER = None
 
 
 app = FastAPI(title=AGENT_NAME, version="1.0.0", lifespan=lifespan)
