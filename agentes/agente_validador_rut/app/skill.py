@@ -18,12 +18,9 @@ def _digito_verificador(rut_sin_puntos: str) -> str:
     rut_sin_puntos = rut_sin_puntos.replace(".", "").replace("-", "").replace(" ", "")
     if not rut_sin_puntos.isdigit():
         return "0"
-    cuerpo = rut_sin_puntos[:-1] if len(rut_sin_puntos) > 1 else rut_sin_puntos
-    if not cuerpo.isdigit():
-        cuerpo = rut_sin_puntos
     suma = 0
     multiplicador = 2
-    for digito in reversed(cuerpo):
+    for digito in reversed(rut_sin_puntos):
         suma += int(digito) * multiplicador
         multiplicador += 1
         if multiplicador > 7:
@@ -55,11 +52,11 @@ def validar_rut(texto_rut: str) -> dict:
     """Valida un RUT chileno completo (con o sin puntos/guion)."""
     limpio = re.sub(r"[.\s-]", "", texto_rut).upper()
     if len(limpio) < 2:
-        return {"valido": False, "motivo": "RUT demasiado corto"}
+        return {"valido": False, "motivo": "RUT demasiado corto", "dv_ingresado": "", "dv_calculado": ""}
     cuerpo = limpio[:-1]
     dv_ingresado = limpio[-1]
     if not cuerpo.isdigit():
-        return {"valido": False, "motivo": "El cuerpo del RUT debe contener solo números"}
+        return {"valido": False, "motivo": "El cuerpo del RUT debe contener solo números", "dv_ingresado": dv_ingresado, "dv_calculado": ""}
     dv_calculado = _digito_verificador(cuerpo)
     valido = dv_ingresado == dv_calculado
     return {
@@ -96,7 +93,7 @@ def es_de_mi_tema(texto: str) -> bool:
 def ejecutar_skill(texto: str) -> str:
     t = texto.lower()
     # Extraer posibles RUTs del texto (patrones como 12.345.678-9 o 17234567K)
-    candidatos = re.findall(r"\d{1,2}(\.\d{3}){1,2}-[\dkK]|\d{7,8}[\dkK]", t)
+    candidatos = re.findall(r"\d{1,2}(?:\.\d{3}){1,2}-[\dkK]|\d{7,8}[\dkK]", t)
 
     if "calcula" in t or "dv" in t or "dígito" in t or "digito" in t:
         # Buscar cuerpo de RUT (números, con o sin puntos)
@@ -129,8 +126,8 @@ def ejecutar_skill(texto: str) -> str:
                 f"Validación de RUT:\n"
                 f"- RUT ingresado: {candidatos[0]}\n"
                 f"- Estado: NO VÁLIDO\n"
-                f"- Dígito ingresado: {resultado['dv_ingresado']}\n"
-                f"- Dígito correcto: {resultado['dv_calculado']}\n"
+                f"- Dígito ingresado: {resultado.get('dv_ingresado', '')}\n"
+                f"- Dígito correcto: {resultado.get('dv_calculado', '')}\n"
                 f"- Motivo: {resultado['motivo']}"
             )
 
