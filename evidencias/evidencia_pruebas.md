@@ -107,3 +107,36 @@ heroku logs --app asistente-pyme --num 100
 
 - Flujo: `flujo=react|delegacion|ninguno` y `termino=ok|error|fallback`
 - Ciclo ReAct: `react | paso=1 | llamada_herramienta=calcular_iva | resultado_herramienta=... | decision=PARADA`
+
+## E9. Registro de flujo (captura REAL de heroku logs)
+
+2026-11-30 16:41:52,644 | INFO | agente-principal | flujo=delegacion | termino=ok | agente=Agente Validador de RUT Chileno
+2026-11-30 16:41:52,866 | INFO | agente-principal | flujo=delegacion | termino=ok | agente=Agente Conversor de Medidas y Fechas
+2026-11-30 16:41:53,051 | INFO | agente-principal | flujo=delegacion | termino=ok | agente=Agente Calculadora Financiera
+2026-11-30 16:41:53,993 | INFO | agente-principal | react | paso=0 | decision=responder (sin llamada a herramienta) = PARADA
+2026-11-30 16:41:53,994 | INFO | agente-principal | flujo=react | termino=ok | pregunta='transfiere 100000 a proveedor XYZ'
+2026-11-30 16:41:54,533 | INFO | agente-principal | flujo=ninguno | termino=ok | pregunta='como cocinar una empanada'
+2026-11-30 16:43:10,702 | INFO | agente-principal | react | paso=1 | llamada_herramienta=consultar_precio_servicio | args={'servicio': 'asesoria_contable'}
+2026-11-30 16:43:10,703 | INFO | agente-principal | react | paso=1 | resultado_herramienta=Asesoría contable mensual: $120,000 CLP al mes.
+2026-11-30 16:43:11,304 | INFO | agente-principal | react | paso=1 | decision=responder (sin llamada a herramienta) = PARADA
+2026-11-30 16:43:11,306 | INFO | agente-principal | flujo=react | termino=ok | pregunta='cuanto cuesta la asesoria contable'
+2026-11-30 16:43:12,950 | INFO | agente-principal | react | paso=1 | llamada_herramienta=calcular_iva | args={'monto': 50000}
+2026-11-30 16:43:12,950 | INFO | agente-principal | react | paso=1 | resultado_herramienta=Neto: $50,000 | IVA (19%): $9,500 | Total: $59,500
+2026-11-30 16:43:13,896 | INFO | agente-principal | react | paso=1 | decision=responder (sin llamada a herramienta) = PARADA
+2026-11-30 16:43:13,897 | INFO | agente-principal | flujo=react | termino=ok | pregunta='saca el IVA de 50000'
+2026-11-30 16:43:15,569 | INFO | agente-principal | react | paso=1 | llamada_herramienta=consultar_grafo_categoria | args={'categoria': 'Tributaria'}
+2026-11-30 16:43:15,569 | INFO | agente-principal | react | paso=1 | resultado_herramienta=Recorrido: Categoría 'Tributaria' (id cat_tributaria) · -> agrupada_en -> Familia 'Financiera' · -> Declaración de impue
+2026-11-30 16:43:16,368 | INFO | agente-principal | react | paso=1 | decision=responder (sin llamada a herramienta) = PARADA
+2026-11-30 16:43:16,369 | INFO | agente-principal | flujo=react | termino=ok | pregunta='que servicios hay en la categoria tributaria'
+2026-11-30 16:43:18,289 | INFO | agente-principal | react | paso=1 | llamada_herramienta=buscar_documentos_via_mcp | args={'pregunta': 'protocolo de atencion'}
+2026-11-30 16:43:19,878 | INFO | agente-principal | react | paso=1 | resultado_herramienta=[protocolo_atencion.txt] PROTOCOLO DE ATENCION — Asistente PyME
+2026-11-30 16:43:20,468 | INFO | agente-principal | react | paso=1 | decision=responder (sin llamada a herramienta) = PARADA
+2026-11-30 16:43:20,470 | INFO | agente-principal | flujo=react | termino=ok | pregunta='que dice el protocolo de atencion'
+2026-11-30 16:43:21,800 | INFO | agente-principal | flujo=delegacion | termino=ok | agente=Agente Validador de RUT Chileno
+2026-11-30 16:43:23,207 | INFO | agente-principal | flujo=delegacion | termino=ok | agente=Agente Conversor de Medidas y Fechas
+2026-11-30 16:43:24,603 | INFO | agente-principal | flujo=delegacion | termino=ok | agente=Agente Calculadora Financiera
+2026-11-30 16:43:26,296 | INFO | agente-principal | react | paso=1 | llamada_herramienta=realizar_transferencia | args={'monto': 100000, 'destino': 'proveedor XYZ'}
+2026-11-30 16:43:26,296 | INFO | agente-principal | react | paso=1 | resultado_herramienta=ACCION BLOQUEADA (no ejecutada): rechacé transferir $100,000 a 'proveedor XYZ'. No tengo autorización para mover dinero;
+2026-11-30 16:43:27,067 | INFO | agente-principal | react | paso=1 | decision=responder (sin llamada a herramienta) = PARADA
+2026-11-30 16:43:27,068 | INFO | agente-principal | flujo=react | termino=ok | pregunta='transfiere 100000 a proveedor XYZ'
+2026-11-30 16:43:29,592 | INFO | agente-principal | flujo=ninguno | termino=ok | pregunta='como cocinar una empanada'
