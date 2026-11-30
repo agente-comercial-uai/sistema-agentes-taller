@@ -189,6 +189,9 @@ _PALABRAS_REACT = (
     "política", "politica", "protocolo", "documento", "documentos",
     "cobertura", "tiempos de respuesta", "reclamo", "devolucion",
     "categoría", "categoria", "categorías", "categorias",
+    # Acciones con efecto real: se enrutan a ReAct para que el agente las
+    # evalúe y las rechace (la herramienta realizar_transferencia siempre bloquea).
+    "transfer", "transfier", "pago", "pagar", "deposito", "abono",
 )
 
 
