@@ -54,8 +54,13 @@ Sistema multiagente **desplegado en Heroku**: un **agente principal** (que actú
 | MCP (JSON-RPC 2.0 sobre stdio) | +0,5 | `agente_principal/app/mcp_tool.py` |
 | Memoria persistente (SQLite) | +0,5 | `agente_principal/app/grafo.py` (`AsyncSqliteSaver`) + lifespan en `main.py` |
 | Evaluación (conjunto versionado) | +0,5 | `agente_principal/evals/casos_esperados.json` + `tests/test_evaluacion.py` |
+| Rendimiento (latencia medida y versionada, colchón) | +0,5 | `agente_principal/scripts/medir_rendimiento.py` + `evals/rendimiento.json` |
 
-**Tests**: `cd agente_principal && pytest tests/` → 15 passed.
+> Ampliaciones implementadas: **6** (suman +3,5) sobre un tope de +3,0. Las cinco
+> principales garantizan el máximo; "rendimiento" queda como colchón por si no
+> se acredita alguna de las anteriores.
+
+**Tests**: `cd agente_principal && pytest tests/` → 16 passed.
 
 ## Cómo probar (claves por vía privada)
 
