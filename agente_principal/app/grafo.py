@@ -371,6 +371,7 @@ def ejecutar_react(state: MessagesState, texto: str) -> Dict[str, Any]:
 
         # Si no hay tool_calls, el agente decidió responder -> parada.
         if not tool_calls:
+            logger.info("react | paso=%s | decision=responder (sin llamada a herramienta) = PARADA", pasos)
             return {"messages": [respuesta]}
 
         # Ejecutar las herramientas pedidas y agregar sus resultados.
@@ -379,11 +380,14 @@ def ejecutar_react(state: MessagesState, texto: str) -> Dict[str, Any]:
             nombre = tc.get("name") if isinstance(tc, dict) else getattr(tc, "name", "")
             args = tc.get("args", {}) if isinstance(tc, dict) else getattr(tc, "args", {})
             call_id = tc.get("id", "") if isinstance(tc, dict) else getattr(tc, "id", "")
+            logger.info("react | paso=%s | llamada_herramienta=%s | args=%s", pasos + 1, nombre, args)
             resultado = _ejecutar_tool(nombre, args if isinstance(args, dict) else {})
+            logger.info("react | paso=%s | resultado_herramienta=%s", pasos + 1, str(resultado)[:120])
             mensajes.append(ToolMessage(content=resultado, tool_call_id=str(call_id)))
         pasos += 1
 
     # Se alcanzó el máximo de pasos: responder con lo que se tenga (sin loop).
+    logger.info("react | decision=PARADA por MAX_PASOS_REACT=%s", MAX_PASOS_REACT)
     cierre = modelo.invoke(
         mensajes
         + [HumanMessage(content="Responde brevemente con los datos obtenidos.")]
