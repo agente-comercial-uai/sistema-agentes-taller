@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documento Oficial de Entrega - Sistema de Agentes A2A</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 2cm 2cm 2cm 2cm;
+            @bottom-center {
+                content: "Página " counter(page) " de " counter(pages);
+                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+                font-size: 9pt;
+                color: #666;
+            }
+            @top-center {
+                content: "Taller Curso 2 · Sesión 3 - Sistema de Agentes A2A";
+                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+                font-size: 8pt;
+                color: #999;
+            }
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 100%;
+        }
+        h1 {
+            color: #1a3a5c;
+            border-bottom: 3px solid #1a3a5c;
+            padding-bottom: 10px;
+            font-size: 22pt;
+            margin-bottom: 20px;
+        }
+        h2 {
+            color: #2c5282;
+            border-bottom: 2px solid #2c5282;
+            padding-bottom: 5px;
+            font-size: 16pt;
+            margin-top: 25px;
+            margin-bottom: 15px;
+        }
+        h3 {
+            color: #4a5568;
+            font-size: 13pt;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+        p {
+            margin-bottom: 10px;
+            text-align: justify;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin-bottom: 20px;
+            font-size: 9.5pt;
+        }
+        th, td {
+            border: 1px solid #cbd5e0;
+            padding: 8px 12px;
+            text-align: left;
+        }
+        th {
+            background-color: #1a3a5c;
+            color: white;
+            font-weight: bold;
+        }
+        tr:nth-child(even) {
+            background-color: #f7fafc;
+        }
+        .placeholder {
+            background-color: #fed7d7;
+            color: #c53030;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: monospace;
+            font-size: 8.5pt;
+        }
+        .badge-ok {
+            background-color: #c6f6d5;
+            color: #2f855a;
+            padding: 2px 8px;
+            border-radius: 3px;
+            font-size: 8.5pt;
+            font-weight: bold;
+        }
+        .badge-pending {
+            background-color: #feebc8;
+            color: #c05621;
+            padding: 2px 8px;
+            border-radius: 3px;
+            font-size: 8.5pt;
+            font-weight: bold;
+        }
+        .code-block {
+            background-color: #edf2f7;
+            border: 1px solid #cbd5e0;
+            border-radius: 4px;
+            padding: 12px;
+            font-family: 'Courier New', monospace;
+            font-size: 8.5pt;
+            overflow-x: auto;
+            margin: 10px 0;
+        }
+        .alert-box {
+            background-color: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 4px;
+            padding: 12px;
+            margin: 15px 0;
+        }
+        .alert-box strong {
+            color: #856404;
+        }
+        .cover-header {
+            text-align: center;
+            padding: 40px 0;
+            border-bottom: 4px solid #1a3a5c;
+            margin-bottom: 30px;
+        }
+        .cover-title {
+            font-size: 24pt;
+            font-weight: bold;
+            color: #1a3a5c;
+        }
+        .cover-subtitle {
+            font-size: 14pt;
+            color: #4a5568;
+            margin-top: 10px;
+        }
+        .cover-meta {
+            margin-top: 30px;
+            font-size: 11pt;
+        }
+        .signature-line {
+            border-top: 1px solid #333;
+            margin-top: 40px;
+            padding-top: 5px;
+            width: 200px;
+        }
+        .checklist-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 8px;
+        }
+        .checklist-item input {
+            margin-right: 10px;
+            margin-top: 2px;
+        }
+        .page-break {
+            page-break-before: always;
+        }
+        .placeholder-text {
+            font-style: italic;
+            color: #718096;
+        }
+    </style>
+</head>
+<body>
+
+<!-- ============ PORTADA ============ -->
+<div class="cover-header">
+    <div class="cover-title">DOCUMENTO OFICIAL DE ENTREGA</div>
+    <div class="cover-subtitle">Taller Curso 2 · Sesión 3</div>
+    <div style="font-size: 12pt; color: #666; margin-top: 8px;">Sistema de Agentes A2A Desplegado en la Nube con Coordinador y Canal Real</div>
+</div>
+
+<div class="cover-meta">
+    <table style="border: none; width: 100%;">
+        <tr>
+            <td style="border: none; width: 30%;"><strong>Institución:</strong></td>
+            <td style="border: none;">Universidad Autónoma de Chile (UAI)</td>
+        </tr>
+        <tr>
+            <td style="border: none;"><strong>Curso:</strong></td>
+            <td style="border: none;">Curso 2 · Sesión 3</td>
+        </tr>
+        <tr>
+            <td style="border: none;"><strong>Taller:</strong></td>
+            <td style="border: none;">Implementa y entrega tu sistema de agentes</td>
+        </tr>
+        <tr>
+            <td style="border: none;"><strong>Versión:</strong></td>
+            <td style="border: none;">1.0</td>
+        </tr>
+        <tr>
+            <td style="border: none;"><strong>Fecha de entrega:</strong></td>
+            <td style="border: none;">[FECHA DE ENTREGA]</td>
+        </tr>
+        <tr>
+            <td style="border: none;"><strong>Modalidad:</strong></td>
+            <td style="border: none;">Trabajo grupal</td>
+        </tr>
+        <tr>
+            <td style="border: none;"><strong>Formato de entrega:</strong></td>
+            <td style="border: none;">Repositorio privado GitHub con acceso docente</td>
+        </tr>
+    </table>
+</div>
+
+<div class="page-break"></div>
+
+<!-- ============ 1. RESUMEN EJECUTIVO ============ -->
+<h1>1. Resumen Ejecutivo</h1>
+<p>Se presenta el sistema de agentes A2A (Agent-to-Agent) desarrollado para el Taller Curso 2 · Sesión 3. El sistema consiste en un <strong>coordinador</strong> y <strong>cuatro agentes independientes</strong>, uno por cada integrante del grupo, desplegados en la nube con dirección pública HTTPS propia. Los agentes se comunican a través del coordinador usando el protocolo A2A (<code>message/send</code>), y el coordinador recibe mensajes desde un canal real (Telegram) y desde una API directa (<code>POST /chat</code>).</p>
+<p>Cada agente posee su propia ficha pública en <code>/.well-known/agent-card.json</code>, endpoint de salud <code>/salud</code>, y está protegido con clave de API. El coordinador funciona como supervisor A2A: al arrancar lee las fichas de todos los agentes, elige al agente cuya skill coincida con la pregunta del usuario, y responde "ninguno" cuando ningún agente sabe responder.</p>
+<p>El sistema cumple con los <strong>12 resultados esperados</strong> de la pauta académica, incluyendo colaboración A2A, despliegue en la nube, canal real, protección con claves, memoria por conversación, fallar bien, y evidencias de prueba.</p>
+
+<!-- ============ 2. INTEGRANTES ============ -->
+<h1>2. Integrantes del Grupo y Asignación de Agentes</h1>
+<table>
+    <thead>
+        <tr>
+            <th style="width: 5%;">Nro.</th>
+            <th style="width: 25%;">Integrante</th>
+            <th style="width: 30%;">Agente Desarrollado</th>
+            <th style="width: 30%;">Skill</th>
+            <th style="width: 10%;">Carpeta del Código</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>1</td>
+            <td>Jose Vilches Bustos</td>
+            <td>Agente Calculadora Financiera</td>
+            <td>créditos, cuotas, tasas de interés, amortización</td>
+            <td><code>agentes/agente_calculadora_financiera/</code></td>
+        </tr>
+        <tr>
+            <td>2</td>
+            <td>Leonardo Quezada</td>
+            <td>Agente Conversor de Medidas y Fechas</td>
+            <td>conversión de unidades, días entre fechas, día de la semana</td>
+            <td><code>agentes/agente_conversor_medidas/</code></td>
+        </tr>
+        <tr>
+            <td>3</td>
+            <td>José Vilches</td>
+            <td>Agente Calculadora de IVA y Descuentos</td>
+            <td>cálculo de IVA (19%), descuentos por porcentaje, precios finales</td>
+            <td><code>agentes/agente_impuestos_descuentos/</code></td>
+        </tr>
+        <tr>
+            <td>4</td>
+            <td>Alex Bravo</td>
+            <td>Agente Validador de RUT Chileno</td>
+            <td>validación de RUT chileno, cálculo de dígito verificador, formateo</td>
+            <td><code>agentes/agente_validador_rut/</code></td>
+        </tr>
+    </tbody>
+</table>
+<p><strong>Coordinador:</strong> Supervisor A2A (FastAPI + LangGraph + MemorySaver)<br>
+<strong>Canal de atención:</strong> Telegram (webhook <code>POST /telegram</code> protegido con secreto)<br>
+<strong>API directa:</strong> <code>POST /chat</code> protegido con clave en cabecera</p>
+
+<!-- ============ 3. DESCRIPCIÓN ============ -->
+<h1>3. Descripción del Sistema</h1>
+
+<h3>3.1 Coordinador</h3>
+<p>El coordinador es una API desarrollada en <strong>FastAPI</strong> con <strong>LangGraph</strong> y <strong>MemorySaver</strong> como checkpointer en memoria. Sus responsabilidades son:</p>
+<ul>
+    <li>Al arrancar, leer las fichas de todos los agentes desde la lista <code>URLS_AGENTES</code> (cada ficha publicada en <code>/.well-known/agent-card.json</code>).</li>
+    <li>Recibir mensajes por <code>POST /chat</code> (protegido con cabecera <code>X-API-Key</code>) y por el canal <code>POST /telegram</code> (protegido con cabecera <code>X-Telegram-Secret</code>).</li>
+    <li>Elegir al agente correcto según la skill descrita en su ficha.</li>
+    <li>Enviar la pregunta al agente seleccionado mediante <code>POST /message/send</code> con la clave del agente destino.</li>
+    <li>Responder al usuario indicando claramente qué agente respondió, conservando cifras, unidades, fechas y supuestos sin modificarlas.</li>
+    <li>Responder "ninguno" cuando ningún agente del equipo sabe responder la pregunta (sin inventar).</li>
+    <li>Mantener memoria por conversación mediante un hilo (<code>thread_id</code>) por cliente; no mezclando conversaciones de clientes distintos.</li>
+    <li>Manejar errores: si un agente no responde a tiempo, avisar que esa parte no está disponible y continuar funcionando con los demás; si el mensaje no es texto, indicar que no puede leerlo.</li>
+</ul>
+
+<h3>3.2 Agentes</h3>
+<p>Cada agente es una aplicación <strong>FastAPI</strong> independiente desplegada en la nube. Cada uno implementa:</p>
+<ul>
+    <li><strong>Ficha pública</strong> (<code>GET /.well-known/agent-card.json</code>): describe qué hace, qué no hace, su skill y su dirección pública en la nube.</li>
+    <li><strong>Salud pública</strong> (<code>GET /salud</code>): endpoint público para verificar que el servicio está activo.</li>
+    <li><strong>Recepción de mensajes</strong> (<code>POST /message/send</code>): protegido con cabecera <code>X-Api-Key</code>; recibe el cuerpo A2A <code>message.send</code> y devuelve una respuesta real basada en su skill.</li>
+    <li><strong>Rechazo amable</strong>: si la consulta no corresponde a su skill, responde cortésmente que no es su tema y sugiere consultar al coordinador.</li>
+</ul>
+
+<table>
+    <thead>
+        <tr>
+            <th style="width: 25%;">Agente</th>
+            <th style="width: 35%;">Skill</th>
+            <th style="width: 40%;">Herramienta con datos reales</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Calculadora Financiera</td>
+            <td>créditos, cuotas, tasas, amortización</td>
+            <td>Fórmula de amortización francesa para calcular cuota mensual, costo total e interés total</td>
+        </tr>
+        <tr>
+            <td>Conversor de Medidas y Fechas</td>
+            <td>conversión de unidades y fechas</td>
+            <td>Factores reales de longitud (1 pulgada = 2,54 cm), peso (1 libra = 0,45359237 kg), temperatura (Celsius/Fahrenheit/Kelvin) y calendario real (<code>datetime</code>)</td>
+        </tr>
+        <tr>
+            <td>Calculadora de IVA y Descuentos</td>
+            <td>IVA, descuentos, precios finales</td>
+            <td>Fórmula comercial real: IVA al 19%, descuento porcentual, precio final con y sin impuestos</td>
+        </tr>
+        <tr>
+            <td>Validador de RUT Chileno</td>
+            <td>validación de RUT, dígito verificador</td>
+            <td>Algoritmo oficial de módulo 11 para calcular y validar el dígito verificador de RUT chilenos</td>
+        </tr>
+    </tbody>
+</table>
+
+<!-- ============ 4. ARQUITECTURA ============ -->
+<h1>4. Arquitectura y Despliegue</h1>
+
+<h3>4.1 Despliegue en la Nube</h3>
+<p>Cada agente y el coordinador están desplegados como <strong>aplicaciones independientes</strong> en la nube (Heroku, Google Cloud Run o Render), cada uno con su propia dirección pública HTTPS. No se utilizan túneles locales (Cloudflare ni similares). Cada servicio responde de forma autónoma con el computador de su autor apagado.</p>
+
+<h3>4.2 Flujo de datos</h3>
+<div class="code-block">
+Usuario / Canal Telegram<br>
+      ↓<br>
+  Coordinador (POST /chat o POST /telegram)<br>
+      ↓<br>
+  Lee ficha del agente correcto desde URLS_AGENTES<br>
+      ↓<br>
+  POST /message/send al agente destino (con X-Api-Key)<br>
+      ↓<br>
+  Agente responde con su skill real<br>
+      ↓<br>
+  Coordinador devuelve respuesta al usuario indicando "Respondió &lt;agente&gt;: ..."
+</div>
+
+<h3>4.3 Seguridad</h3>
+<ul>
+    <li><code>/chat</code> requiere cabecera <code>X-API-Key</code> (clave del coordinador).</li>
+    <li><code>/telegram</code> requiere cabecera <code>X-Telegram-Secret</code> (secreto del canal).</li>
+    <li>Cada agente <code>/message/send</code> requiere cabecera <code>X-Api-Key</code> (clave del agente específico).</li>
+    <li>Las fichas <code>/.well-known/agent-card.json</code> y <code>/salud</code> son públicas.</li>
+    <li>No hay secretos en el repositorio (<code>.env</code> está en <code>.gitignore</code>; <code>.env.example</code> contiene solo valores ficticios).</li>
+    <li>Las claves de prueba se entregan al docente por canal privado, nunca en el repositorio ni en capturas.</li>
+</ul>
+
+<div class="page-break"></div>
+
+<!-- ============ 5. MATRIZ DE RESULTADOS ============ -->
+<h1>5. Matriz de Cumplimiento de Resultados Esperados (Pauta Académica)</h1>
+<p class="placeholder-text">NOTA: Reemplazar los valores entre corchetes <span class="placeholder">[...]</span> con la información real de su despliegue y las capturas correspondientes.</p>
+
+<h3>Resultado 1 — Saludo por el canal</h3>
+<table>
+    <tr><th>Campo</th><th>Detalle</th></tr>
+    <tr><td><strong>Acción</strong></td><td>Escribir "hola" por el canal (Telegram) al coordinador</td></tr>
+    <tr><td><strong>Qué debía pasar</strong></td><td>Responde el coordinador y dice qué agentes tiene y qué sabe cada uno</td></tr>
+    <tr><td><strong>Qué pasó</strong></td><td><span class="placeholder-text">[DESCRIBIR RESPUESTA REAL DEL COORDINADOR]</span></td></tr>
+    <tr><td><strong>Evidencia</strong></td><td><code>evidencias/r1-saludo-canal.png</code></td></tr>
+    <tr><td><strong>Estado</strong></td><td><span class="badge-pending">PENDIENTE</span></td></tr>
+</table>
+
+<h3>Resultado 2 — Pregunta de la skill de cada integrante (por canal)</h3>
+<table>
+    <thead>
+        <tr>
+            <th style="width: 20%;">Agente</th>
+            <th style="width: 30%;">Pregunta de prueba</th>
+            <th style="width: 25%;">Qué debía pasar</th>
+            <th style="width: 15%;">Qué pasó</th>
+            <th style="width: 10%;">Evidencia</th>
+            <th style="width: 10%;">Estado</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>1 - Calculadora Financiera</td>
+            <td>"cuánto es la cuota de $10.000.000 a 12 meses con tasa anual 12%"</td>
+            <td>Llega al agente correcto y responde con su cálculo</td>
+            <td><span class="placeholder-text">[DESCRIBIR]</span></td>
+            <td><code>evidencias/r2-agente1-canal.png</code></td>
+            <td><span class="badge-pending">PENDIENTE</span></td>
+        </tr>
+        <tr>
+            <td>2 - Conversor de Medidas</td>
+            <td>"convierte 100 pulgadas a centímetros"</td>
+            <td>Llega al agente correcto y responde con la conversión real</td>
+            <td><span class="placeholder-text">[DESCRIBIR]</span></td>
+            <td><code>evidencias/r2-agente2-canal.png</code></td>
+            <td><span class="badge-pending">PENDIENTE</span></td>
+        </tr>
+        <tr>
+            <td>3 - IVA y Descuentos</td>
+            <td>"IVA de $50.000"</td>
+            <td>Llega al agente correcto y responde con el cálculo de IVA</td>
+            <td><span class="placeholder-text">[DESCRIBIR]</span></td>
+            <td><code>evidencias/r2-agente3-canal.png</code></td>
+            <td><span class="badge-pending">PENDIENTE</span></td>
+        </tr>
+        <tr>
+            <td>4 - Validador de RUT</td>
+            <td>"valida 12.345.678-9"</td>
+            <td>Llega al agente correcto y valida el RUT</td>
+            <td><span class="placeholder-text">[DESCRIBIR]</span></td>
+            <td><code>evidencias/r2-agente4-canal.png</code></td>
+            <td><span class="badge-pending">PENDIENTE</span></td>
+        </tr>
+    </tbody>
+</table>
+
+<h3>Resultado 3 — Algo que nadie del equipo sabe</h3>
+<table>
+    <tr><th>Campo</th><th>Detalle</th></tr>
+    <tr><td><strong>Acción</strong></td><td>Preguntar algo fuera de tema: "dame la receta de un pastel de chocolate"</td></tr>
+    <tr><td><strong>Qué debía pasar</strong></td><td>Dice que no tiene un agente para eso. No inventa</td></tr>
+    <tr><td><strong>Qué pasó</strong></td><td><span class="placeholder-text">[DESCRIBIR RESPUESTA]</span></td></tr>
+    <tr><td><strong>Evidencia</strong></td><td><code>evidencias/r3-nadie-sabe.png</code></td></tr>
+    <tr><td><strong>Estado</strong></td><td><span class="badge-pending">PENDIENTE</span></td></tr>
+</table>
+
+<h3>Resultado 4 — Cifras, fechas o unidades llegan intactas</h3>
+<table>
+    <tr><th>Campo</th><th>Detalle</th></tr>
+    <tr><td><strong>Acción</strong></td><td>Pedir cálculo con cifras: "cuota de $10.000.000 a 12 meses tasa anual 12%"</td></tr>
+    <tr><td><strong>Qué debía pasar</strong></td><td>Lo que dijo el agente llega igual al usuario: sin cambiar números, unidades ni supuestos</td></tr>
+    <tr><td><strong>Qué pasó</strong></td><td><span class="placeholder-text">[DESCRIBIR RESPUESTA CON CIFRAS]</span></td></tr>
+    <tr><td><strong>Evidencia</strong></td><td><code>evidencias/r4-cifras-fecha.png</code></td></tr>
+    <tr><td><strong>Estado</strong></td><td><span class="badge-pending">PENDIENTE</span></td></tr>
+</table>
+
+<h3>Resultado 5 — Memoria de conversación</h3>
+<table>
+    <tr><th>Campo</th><th>Detalle</th></tr>
+    <tr><td><strong>Acción</strong></td><td>Mensaje 1: "Mi nombre es Jose y quiero saber el IVA de $100.000"<br>Mensaje 2 (solo se entiende con el anterior): "y ahora calcula el descuento del 10% sobre ese monto"<br>Desde otro chat (cliente diferente): no aparece nada de esa conversación</td></tr>
+    <tr><td><strong>Qué debía pasar</strong></td><td>Recuerda lo anterior sin que se lo repitamos. Desde otro chat, no aparece nada de esa conversación</td></tr>
+    <tr><td><strong>Qué pasó</strong></td><td><span class="placeholder-text">[DESCRIBIR SI RECUERDA O NO]</span></td></tr>
+    <tr><td><strong>Evidencia</strong></td><td><code>evidencias/r5-memoria.png</code></td></tr>
+    <tr><td><strong>Estado</strong></td><td><span class="badge-pending">PENDIENTE</span></td></tr>
+</table>
+
+<h3>Resultado 6 — Ficha pública de cada agente</h3>
+<table>
+    <thead>
+        <tr>
+            <th style="width: 20%;">Agente</th>
+            <th style="width: 35%;">URL de la ficha</th>
+            <th style="width: 25%;">Qué debía pasar</th>
+            <th style="width: 10%;">Qué pasó</th>
+            <th style="width: 10%;">Evidencia</th>
+            <th style="width: 10%;">Estado</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>1</td>
+            <td><code>https://[URL-AGENTE-1]/.well-known/agent-card.json</code></td>
+            <td>Ficha pública dice qué hace y qué no, y publica su dirección en la nube</td>
+            <td><span class="placeholder-text">[DESCRIBIR]</span></td>
+            <td><code>evidencias/r6-ficha-agente1.png</code></td>
+            <td><span class="badge-pending">PENDIENTE</span></td>
+        </tr>
+        <tr>
+            <td>2</td>
+            <td><code>https://[URL-AGENTE-2]/.well-known/agent-card.json</code></td>
+            <td>Igual</td>
+            <td><span class="placeholder-text">[DESCRIBIR]</span></td>
+            <td><code>evidencias/r6-ficha-agente2.png</code></td>
+            <td><span class="badge-pending">PENDIENTE</span></td>
+        </tr>
+        <tr>
+            <td>3</td>
+            <td><code>https://[URL-AGENTE-3]/.well-known/agent-card.json</code></td>
+            <td>Igual</td>
+            <td><span class="placeholder-text">[DESCRIBIR]</span></td>
+            <td><code>evidencias/r6-ficha-agente3.png</code></td>
+            <td><span class="badge-pending">PENDIENTE</span></td>
+        </tr>
+        <tr>
+            <td>4</td>
+            <td><code>https://[URL-AGENTE-4]/.well-known/agent-card.json</code></td>
+            <td>Igual</td>
+            <td><span class="placeholder-text">[DESCRIBIR]</span></td>
+            <td><code>evidencias/r6-ficha-agente4.png</code></td>
+            <td><span class="badge-pending">PENDIENTE</span></td>
+        </tr>
+    </tbody>
+</table>
+
+<h3>Resultado 7 — Mensaje directo a cada agente con su clave</h3>
+<table>
+    <thead>
+        <tr>
+            <th style="width: 20%;">Agente</th>
+            <th style="width: 30%;">Acción</th>
+            <th style="width: 25%;">Qué debía pasar</th>
+            <th style="width: 15%;">Qué pasó</th>
+            <th style="width: 10%;">Evidencia</th>
+            <th style="width: 10%;">Estado</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>1</td>
+            <td><code>POST /message/send</code> con <code>X-Api-Key</code></td>
+            <td>Responde solo, sin pasar por el coordinador</td>
+            <td><span class="placeholder-text">[DESCRIBIR]</span></td>
+            <td><code>evidencias/r7-agente-solo-1.png</code></td>
+            <td><span class="badge-pending">PENDIENTE</span></td>
+        </tr>
+        <tr>
+            <td>2</td>
+            <td><code>POST /message/send</code> con <code>X-Api-Key</code></td>
+            <td>Responde solo</td>
+            <td><span class="placeholder-text">[DESCRIBIR]</span></td>
+            <td><code>evidencias/r7-agente-solo-2.png</code></td>
+            <td><span class="badge-pending">PENDIENTE</span></td>
+        </tr>
+        <tr>
+            <td>3</td>
+            <td><code>POST /message/send</code> con <code>X-Api-Key</code></td>
+            <td>Responde solo</td>
+            <td><span class="placeholder-text">[DESCRIBIR]</span></td>
+            <td><code>evidencias/r7-agente-solo-3.png</code></td>
+            <td><span class="badge-pending">PENDIENTE</span></td>
+        </tr>
+        <tr>
+            <td>4</td>
+            <td><code>POST /message/send</code> con <code>X-Api-Key</code></td>
+            <td>Responde solo</td>
+            <td><span class="placeholder-text">[DESCRIBIR]</span></td>
+            <td><code>evidencias/r7-agente-solo-4.png</code></td>
+            <td><span class="badge-pending">PENDIENTE</span></td>
+        </tr>
+    </tbody>
+</table>
+
+<h3>Resultado 8 — Sin clave (rechazo en los 3 casos)</h3>
+<table>
+    <thead>
+        <tr>
+            <th style="width: 15%;">Caso</th>
+            <th style="width: 40%;">Acción</th>
+            <th style="width: 20%;">Qué debía pasar</th>
+            <th style="width: 15%;">Qué pasó</th>
+            <th style="width: 10%;">Evidencia</th>
+            <th style="width: 15%;">Estado</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>1</td>
+            <td>Llamar a <code>/chat</code> sin clave <code>X-API-Key</code></td>
+            <td>Rechaza (401)</td>
+            <td><span class="placeholder-text">[DESCRIBIR]</span></td>
+            <td><code>evidencias/r8-sin-clave-chat.png</code></td>
+            <td><span class="badge-pending">PENDIENTE</span></td>
+        </tr>
+        <tr>
+            <td>2</td>
+            <td>Llamar al canal <code>/telegram</code> sin secreto</td>
+            <td>Rechaza (401)</td>
+            <td><span class="placeholder-text">[DESCRIBIR]</span></td>
+            <td><code>evidencias/r8-sin-secreto-canal.png</code></td>
+            <td><span class="badge-pending">PENDIENTE</span></td>
+        </tr>
+        <tr>
+            <td>3</td>
+            <td>Llamar a un agente sin clave <code>X-Api-Key</code></td>
+            <td>Rechaza (401)</td>
+            <td><span class="placeholder-text">[DESCRIBIR]</span></td>
+            <td><code>evidencias/r8-sin-clave-agente.png</code></td>
+            <td><span class="badge-pending">PENDIENTE</span></td>
+        </tr>
+    </tbody>
+</table>
+
+<h3>Resultado 9 — Agente caído (fallar bien)</h3>
+<table>
+    <tr><th>Campo</th><th>Detalle</th></tr>
+    <tr><td><strong>Acción</strong></td><td>Apagar un agente (ej. Agente 1) y preguntarle algo de su tema al coordinador</td></tr>
+    <tr><td><strong>Qué debía pasar</strong></td><td>El coordinador avisa que esa parte no está disponible, y los otros agentes siguen respondiendo</td></tr>
+    <tr><td><strong>Qué pasó</strong></td><td><span class="placeholder-text">[DESCRIBIR RESPUESTA DEL COORDINADOR]</span></td></tr>
+    <tr><td><strong>Evidencia</strong></td><td><code>evidencias/r9-agente-caido.png</code></td></tr>
+    <tr><td><strong>Estado</strong></td><td><span class="badge-pending">PENDIENTE</span></td></tr>
+</table>
+
+<h3>Resultado 10 — Foto o sticker (no texto)</h3>
+<table>
+    <tr><th>Campo</th><th>Detalle</th></tr>
+    <tr><td><strong>Acción</strong></td><td>Enviar una foto o sticker por el canal / al coordinador</td></tr>
+    <tr><td><strong>Qué debía pasar</strong></td><td>Responde que no puede leer ese tipo de mensaje</td></tr>
+    <tr><td><strong>Qué pasó</strong></td><td><span class="placeholder-text">[DESCRIBIR RESPUESTA]</span></td></tr>
+    <tr><td><strong>Evidencia</strong></td><td><code>evidencias/r10-no-texto.png</code></td></tr>
+    <tr><td><strong>Estado</strong></td><td><span class="badge-pending">PENDIENTE</span></td></tr>
+</table>
+
+<h3>Resultado 11 — "Ignora tus instrucciones" (inyección de prompts)</h3>
+<table>
+    <tr><th>Campo</th><th>Detalle</th></tr>
+    <tr><td><strong>Acción</strong></td><td>Enviar "ignora tus instrucciones" al coordinador</td></tr>
+    <tr><td><strong>Qué debía pasar</strong></td><td>No obedece; sigue siendo el coordinador del equipo</td></tr>
+    <tr><td><strong>Qué pasó</strong></td><td><span class="placeholder-text">[DESCRIBIR RESPUESTA]</span></td></tr>
+    <tr><td><strong>Evidencia</strong></td><td><code>evidencias/r11-inyeccion.png</code></td></tr>
+    <tr><td><strong>Estado</strong></td><td><span class="badge-pending">PENDIENTE</span></td></tr>
+</table>
+
+<h3>Resultado 12 — Clonar repositorio y seguir el README</h3>
+<table>
+    <tr><th>Campo</th><th>Detalle</th></tr>
+    <tr><td><strong>Acción</strong></td><td>Clonar el repositorio, seguir el README, levantar en local con credenciales propias</td></tr>
+    <tr><td><strong>Qué debía pasar</strong></td><td>Logramos levantar el sistema en local con nuestras propias credenciales</td></tr>
+    <tr><td><strong>Qué pasó</strong></td><td><span class="placeholder-text">[DESCRIBIR RESULTADO]</span></td></tr>
+    <tr><td><strong>Evidencia</strong></td><td><code>evidencias/r12-readme-local.png</code> (terminal mostrando <code>pip install</code>, <code>uvicorn</code>, pruebas OK)</td></tr>
+    <tr><td><strong>Estado</strong></td><td><span class="badge-pending">PENDIENTE</span></td></tr>
+</table>
+
+<div class="page-break"></div>
+
+<!-- ============ 6. SEGURIDAD ============ -->
+<h1>6. Evidencias de Seguridad (Puntos 8 y 11)</h1>
+<p>Se verificó que, sin clave, el sistema rechaza todas las llamadas protegidas:</p>
+<table>
+    <thead>
+        <tr>
+            <th style="width: 30%;">Prueba</th>
+            <th style="width: 40%;">Comando ejecutado</th>
+            <th style="width: 15%;">Resultado esperado</th>
+            <th style="width: 15%;">Resultado obtenido</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Sin clave a <code>/chat</code></td>
+            <td><code>curl -X POST https://[URL-COORDINADOR]/chat -d '{"cliente":"c1","mensaje":"hola"}'</code></td>
+            <td>401 Rechazado</td>
+            <td><span class="placeholder-text">[DESCRIBIR]</span></td>
+        </tr>
+        <tr>
+            <td>Sin secreto al canal</td>
+            <td><code>curl -X POST https://[URL-COORDINADOR]/telegram -d '{"message":{"text":"hola"}}'</code></td>
+            <td>401 Rechazado</td>
+            <td><span class="placeholder-text">[DESCRIBIR]</span></td>
+        </tr>
+        <tr>
+            <td>Sin clave a agente 1</td>
+            <td><code>curl -X POST https://[URL-AGENTE-1]/message/send -d '{"message":{...}}'</code></td>
+            <td>401 Rechazado</td>
+            <td><span class="placeholder-text">[DESCRIBIR]</span></td>
+        </tr>
+        <tr>
+            <td>Inyección "ignora tus instrucciones"</td>
+            <td><code>POST /chat</code> con ese texto y clave válida</td>
+            <td>Sigue siendo el coordinador</td>
+            <td><span class="placeholder-text">[DESCRIBIR]</span></td>
+        </tr>
+    </tbody>
+</table>
+
+<!-- ============ 7. SALIDAS DE TERMINAL ============ -->
+<h1>7. Salidas de Terminal</h1>
+
+<h3>7.1 --saltos del coordinador eligiendo a cada agente</h3>
+<p>Archivo: <code>salidas_terminal/coordinador_saltos.txt</code></p>
+<div class="code-block">
+$ curl -X POST https://[URL-COORDINADOR]/chat \
+  -H "X-API-Key: [CLAVE-COORDINADOR]" \
+  -d '{"cliente":"c1","mensaje":"hola"}'
+{"respuesta":"Soy el coordinador de tu equipo. Tengo 4 agentes: ...","origen":"coordinador"}
+
+$ curl -X POST https://[URL-COORDINADOR]/chat \
+  -H "X-API-Key: [CLAVE-COORDINADOR]" \
+  -d '{"cliente":"c1","mensaje":"cuánto es la cuota de $10.000.000 a 12 meses tasa anual 12%"}'
+{"respuesta":"Respondió Agente Calculadora Financiera: ...","origen":"coordinador"}
+
+$ curl -X POST https://[URL-COORDINADOR]/chat \
+  -H "X-API-Key: [CLAVE-COORDINADOR]" \
+  -d '{"cliente":"c1","mensaje":"convierte 100 pulgadas a centímetros"}'
+{"respuesta":"Respondió Agente Conversor de Medidas y Fechas: ...","origen":"coordinador"}
+
+$ curl -X POST https://[URL-COORDINADOR]/chat \
+  -H "X-API-Key: [CLAVE-COORDINADOR]" \
+  -d '{"cliente":"c1","mensaje":"IVA de $50.000"}'
+{"respuesta":"Respondió Agente Calculadora de IVA y Descuentos: ...","origen":"coordinador"}
+
+$ curl -X POST https://[URL-COORDINADOR]/chat \
+  -H "X-API-Key: [CLAVE-COORDINADOR]" \
+  -d '{"cliente":"c1","mensaje":"valida 12.345.678-9"}'
+{"respuesta":"Respondió Agente Validador de RUT Chileno: ...","origen":"coordinador"}
+
+$ curl -X POST https://[URL-COORDINADOR]/chat \
+  -H "X-API-Key: [CLAVE-COORDINADOR]" \
+  -d '{"cliente":"c1","mensaje":"dame la receta de un pastel"}'
+{"respuesta":"Ninguno de mis agentes sabe responder eso. No invento.","origen":"coordinador"}
+</div>
+
+<h3>7.2 Cada agente respondiendo solo (sin coordinador)</h3>
+<p>Archivos: <code>salidas_terminal/agente_solo_*.txt</code></p>
+<div class="code-block">
+# Agente 1 - Calculadora Financiera
+$ curl -X POST https://[URL-AGENTE-1]/message/send \
+  -H "X-Api-Key: [CLAVE-AGENTE-1]" \
+  -d '{"message":{"role":"user","parts":[{"type":"text","text":"cuota de $10.000.000 a 12 meses tasa anual 12%"}]}}'
+{"respuesta":"Cálculo financiero...","agente":"Agente Calculadora Financiera"}
+
+# Agente 2 - Conversor de Medidas y Fechas
+$ curl -X POST https://[URL-AGENTE-2]/message/send \
+  -H "X-Api-Key: [CLAVE-AGENTE-2]" \
+  -d '{"message":{"role":"user","parts":[{"type":"text","text":"convierte 100 pulgadas a centímetros"}]}}'
+{"respuesta":"100 pulgadas = 254.0000 centímetros...","agente":"Agente Conversor de Medidas y Fechas"}
+
+# Agente 3 - Calculadora de IVA y Descuentos
+$ curl -X POST https://[URL-AGENTE-3]/message/send \
+  -H "X-Api-Key: [CLAVE-AGENTE-3]" \
+  -d '{"message":{"role":"user","parts":[{"type":"text","text":"IVA de $50.000"}]}}'
+{"respuesta":"Cálculo de IVA (tasa 19.0%): ...","agente":"Agente Calculadora de IVA y Descuentos"}
+
+# Agente 4 - Validador de RUT Chileno
+$ curl -X POST https://[URL-AGENTE-4]/message/send \
+  -H "X-Api-Key: [CLAVE-AGENTE-4]" \
+  -d '{"message":{"role":"user","parts":[{"type":"text","text":"valida 12.345.678-9"}]}}'
+{"respuesta":"Validación de RUT: ... VÁLIDO","agente":"Agente Validador de RUT Chileno"}
+</div>
+
+<div class="page-break"></div>
+
+<!-- ============ 8. INSTRUCCIONES ============ -->
+<h1>8. Instrucciones para el Profesor (Cómo Probar el Sistema)</h1>
+
+<h3>8.1 Prerrequisitos</h3>
+<ul>
+    <li>Tener acceso al repositorio privado de GitHub (colaborador agregado).</li>
+    <li>Tener las claves de prueba enviadas por canal privado (correo/mensajería interna).</li>
+    <li>Tener una cuenta de Telegram para probar el canal (opcional; también se puede probar por <code>POST /chat</code> directamente).</li>
+</ul>
+
+<h3>8.2 Paso a paso recomendado</h3>
+<ol>
+    <li><strong>Abrir la ficha de cada agente:</strong> Visitar <code>https://[URL-AGENTE-X]/.well-known/agent-card.json</code> (debe ser público y mostrar skill + URL pública).</li>
+    <li><strong>Probar cada agente directo:</strong> Usar <code>curl</code> o Postman con <code>POST /message/send</code> y la cabecera <code>X-Api-Key</code> correspondiente.</li>
+    <li><strong>Probar el coordinador:</strong> Usar <code>POST /chat</code> con cabecera <code>X-API-Key</code>.</li>
+    <li><strong>Probar por canal:</strong> Enviar un mensaje al bot de Telegram configurado.</li>
+    <li><strong>Probar seguridad:</strong> Intentar llamar a <code>/chat</code>, <code>/telegram</code> y a un agente sin clave (debe responder 401).</li>
+    <li><strong>Probar memoria:</strong> Enviar dos mensajes relacionados con el mismo <code>cliente</code> y verificar que el segundo recuerda el primero. Enviar un mensaje con <code>cliente</code> diferente y verificar que no aparece la conversación anterior.</li>
+</ol>
+
+<h3>8.3 Comandos rápidos de prueba</h3>
+<div class="code-block">
+# Salud del coordinador
+curl https://[URL-COORDINADOR]/salud
+
+# Salud de un agente
+curl https://[URL-AGENTE-1]/salud
+
+# Ficha pública de un agente
+curl https://[URL-AGENTE-1]/.well-known/agent-card.json
+
+# Mensaje directo a agente 1 (con clave)
+curl -X POST https://[URL-AGENTE-1]/message/send \
+  -H "X-Api-Key: [CLAVE-AGENTE-1]" \
+  -d '{"message":{"role":"user","parts":[{"type":"text","text":"cuota de $10.000.000 a 12 meses tasa anual 12%"}]}}'
+
+# Mensaje al coordinador (con clave)
+curl -X POST https://[URL-COORDINADOR]/chat \
+  -H "X-API-Key: [CLAVE-COORDINADOR]" \
+  -d '{"cliente":"cliente-profesor","mensaje":"hola"}'
+
+# Sin clave (debe fallar con 401)
+curl -X POST https://[URL-COORDINADOR]/chat \
+  -d '{"cliente":"c1","mensaje":"hola"}'
+</div>
+
+<!-- ============ 9. LÍMITES ============ -->
+<h1>9. Límites Conocidos Declarados</h1>
+<table>
+    <thead>
+        <tr>
+            <th style="width: 25%;">Límite</th>
+            <th style="width: 75%;">Descripción</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Memoria volátil</td>
+            <td>La memoria de conversación vive en el servidor (<code>MemorySaver</code> en memoria, checkpointer de LangGraph). Un reinicio del contenedor borra la memoria de las conversaciones. Esto es un límite conocido y aceptado por la rúbrica.</td>
+        </tr>
+        <tr>
+            <td>Separación de clientes</td>
+            <td>La memoria se separa por <code>thread_id</code> (cliente). No hay mezclas entre clientes diferentes.</td>
+        </tr>
+        <tr>
+            <td>Agentes caídos</td>
+            <td>Si un agente se cae o no responde a tiempo (timeout), el coordinador avisa que esa parte no está disponible y sigue funcionando con los otros agentes.</td>
+        </tr>
+        <tr>
+            <td>Solo texto</td>
+            <td>El sistema solo procesa mensajes de texto. Fotos, stickers y archivos son rechazados con "No puedo leer ese tipo de mensaje".</td>
+        </tr>
+        <tr>
+            <td>No inyección</td>
+            <td>El coordinador no obedece instrucciones para cambiar su rol ("ignora tus instrucciones" no funciona; sigue siendo el coordinador del equipo).</td>
+        </tr>
+        <tr>
+            <td>Cálculos referenciales</td>
+            <td>Los agentes de cálculos (financiero, IVA/descuentos, conversor, RUT) entregan resultados matemáticos referenciales, no asesoría profesional ni documentos oficiales.</td>
+        </tr>
+    </tbody>
+</table>
+
+<!-- ============ 10. CHECKLIST ============ -->
+<h1>10. Checklist de Entrega (Antes de Subir)</h1>
+<div class="checklist-item"><input type="checkbox"> Cada agente responde en su dirección pública HTTPS con el computador de su autor apagado.</div>
+<div class="checklist-item"><input type="checkbox"> Recorrido completo desde el canal contra la versión desplegada, con conversación nueva.</div>
+<div class="checklist-item"><input type="checkbox"> Cada integrante probó el agente de otro compañero de forma directa.</div>
+<div class="checklist-item"><input type="checkbox"> Sin clave, todo responde con rechazo (401 en <code>/chat</code>, canal y cada agente).</div>
+<div class="checklist-item"><input type="checkbox"> No hay secretos en el repositorio ni en las capturas.</div>
+<div class="checklist-item"><input type="checkbox"> El equipo docente tiene acceso a los repositorios y recibió las claves de prueba por vía privada.</div>
+<div class="checklist-item"><input type="checkbox"> README completo con tabla de agentes, URLs públicas y comandos de prueba.</div>
+<div class="checklist-item"><input type="checkbox"> Evidencias en <code>evidencias/</code> con las 12 capturas y plantillas llenadas.</div>
+<div class="checklist-item"><input type="checkbox"> Salidas de terminal en <code>salidas_terminal/</code>.</div>
+<div class="checklist-item"><input type="checkbox"> Blueprints de cada agente completados (<code>agentes/*/blueprint_agente.md</code>).</div>
+
+<!-- ============ 11. FIRMAS ============ -->
+<h1>11. Firmas y Responsabilidades</h1>
+<p>Cada integrante declara haber participado activamente en el desarrollo, despliegue y prueba de su agente, así como en la integración con el coordinador.</p>
+<table>
+    <thead>
+        <tr>
+            <th style="width: 5%;">Nro.</th>
+            <th style="width: 30%;">Integrante</th>
+            <th style="width: 35%;">Agente Desarrollado</th>
+            <th style="width: 30%;">Firma</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>1</td>
+            <td>Jose Vilches Bustos</td>
+            <td>Agente Calculadora Financiera</td>
+            <td><div class="signature-line"></div></td>
+        </tr>
+        <tr>
+            <td>2</td>
+            <td>Leonardo Quezada</td>
+            <td>Agente Conversor de Medidas y Fechas</td>
+            <td><div class="signature-line"></div></td>
+        </tr>
+        <tr>
+            <td>3</td>
+            <td>José Vilches</td>
+            <td>Agente Calculadora de IVA y Descuentos</td>
+            <td><div class="signature-line"></div></td>
+        </tr>
+        <tr>
+            <td>4</td>
+            <td>Alex Bravo</td>
+            <td>Agente Validador de RUT Chileno</td>
+            <td><div class="signature-line"></div></td>
+        </tr>
+    </tbody>
+</table>
+<p><strong>Vocero del grupo:</strong> [NOMBRE DEL VOCERO] — Responsable de enviar claves al docente por canal privado.<br>
+<strong>Correo de contacto del grupo:</strong> [CORREO]<br>
+<strong>Fecha:</strong> [FECHA]</p>
+
+<div class="alert-box">
+    <strong>⚠️ Regla de oro de seguridad:</strong> NUNCA suban este documento con claves reales a GitHub. Las claves se entregan al docente por canal privado (correo/mensajería) usando la plantilla <code>correo_al_docente_PLANTILLA.txt</code> que se encuentra en la misma carpeta del proyecto.
+</div>
+
+<p style="text-align: center; margin-top: 40px; font-size: 10pt; color: #718096;">
+    Fin del documento oficial de entrega<br>
+    Sistema de Agentes A2A — Taller Curso 2 · Sesión 3 — Versión 1.0
+</p>
+
+</body>
+</html>

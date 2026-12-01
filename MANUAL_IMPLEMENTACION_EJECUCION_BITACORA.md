@@ -83,7 +83,7 @@ Recorre: (1) salud de los 5 · (2-3) ReAct precio/IVA · (4-5) delegación RUT/c
 **Opción B — Manual (navegador + PowerShell):**
 ```powershell
 # Coordinador (prueba integral: ReAct + delegación)
-Invoke-RestMethod -Uri "https://asistente-pyme-caacb43ecec2.herokuapp.com/chat" -Method Post -Headers @{ "X-Api-Key"="coord-uai-2026-prueba" } -ContentType "application/json" -Body (@{ cliente="c1"; mensaje="valida el RUT 12.345.678-5" } | ConvertTo-Json)
+Invoke-RestMethod -Uri "https://asistente-pyme-caacb43ecec2.herokuapp.com/chat" -Method Post -Headers @{ "X-Api-Key"="<TU_CLAVE_COORD>" } -ContentType "application/json" -Body (@{ cliente="c1"; mensaje="valida el RUT 12.345.678-5" } | ConvertTo-Json)
 ```
 - Navegador (solo ver vivo): `https://<servicio>.herokuapp.com/salud`
 - Registro de flujo: `heroku logs --app asistente-pyme --num 50`

@@ -5,7 +5,7 @@ separando la primera petición (arranque en frío) del estado estable.
 
 Uso:
     set CHAT_URL=https://asistente-pyme-....herokuapp.com
-    set AGENT_API_KEY=coord-uai-2026-prueba
+    set AGENT_API_KEY=<TU_CLAVE_COORD>
     python medir_rendimiento.py 10
 
 No contiene claves: se pasan por variables de entorno (nunca en el repo).
