@@ -7,8 +7,5 @@ __pycache__/
 .DS_Store
 .env.local
 *.log
-# Evidencias: solo plantillas y capturas sin secretos
-evidencias/*/*.png
-evidencias/*/*.jpg
-evidencias/*/*.jpeg
+# Evidencias: capturas limpias (claves tapadas) incluidas
 salidas_terminal/*.txt
