@@ -359,10 +359,9 @@ def ejecutar_react(state: MessagesState, texto: str) -> Dict[str, Any]:
     """
     modelo = _modelo()
     modelo_tools = modelo.bind_tools(TODAS_LAS_HERRAMIENTAS)
-    mensajes: List[Any] = [
-        SystemMessage(content=_SYSTEM_PROMPT),
-        HumanMessage(content=texto),
-    ]
+    # Historial completo del hilo (incluye el mensaje actual y, tras un
+    # reinicio, los turnos previos recuperados del checkpointer SQLite).
+    mensajes: List[Any] = [SystemMessage(content=_SYSTEM_PROMPT)] + list(state["messages"])
 
     pasos = 0
     while pasos < MAX_PASOS_REACT:
