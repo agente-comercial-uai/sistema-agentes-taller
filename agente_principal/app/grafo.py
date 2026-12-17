@@ -331,7 +331,7 @@ def estado_principal(state: MessagesState) -> Dict[str, Any]:
         resultado_delegado = (
             f"Respondió el especialista {nombre_delegado}: {resp_delegada}"
         )
-        if "no respondió" in resp_delegada or "No pude" in resp_delegada or "falló" in resp_delegada:
+        if any(s in resp_delegada for s in ("no respondió", "No pude", "falló", "devolvió un error")):
             logger.warning("flujo=delegacion | termino=fallback | agente=%s", nombre_delegado)
         else:
             logger.info("flujo=delegacion | termino=ok | agente=%s", nombre_delegado)
